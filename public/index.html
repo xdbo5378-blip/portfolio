@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portfolio</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="app-wrapper">
+
+    <!-- Navigation -->
+    <nav class="nav" id="nav">
+      <div class="nav__inner">
+        <a href="#hero" class="nav__logo" data-i18n="hero.name">—</a>
+        <div class="nav__links">
+          <a href="#about" class="nav__link" data-i18n="nav.about">About</a>
+          <a href="#projects" class="nav__link" data-i18n="nav.projects">Projects</a>
+          <a href="#gallery" class="nav__link" data-i18n="nav.gallery">Photos</a>
+          <a href="#contact" class="nav__link" data-i18n="nav.contact">Contact</a>
+        </div>
+        <button class="lang-toggle" id="langToggle" title="Switch Language">
+          <span class="lang-toggle__zh">中</span>
+          <span class="lang-toggle__divider">/</span>
+          <span class="lang-toggle__en">EN</span>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero section" id="hero">
+      <div class="hero__inner container">
+        <div class="hero__avatar" id="heroAvatar">
+          <div class="hero__avatar-placeholder" id="avatarPlaceholder"></div>
+          <img id="avatarImg" src="" alt="" style="display:none">
+        </div>
+        <p class="hero__greeting" data-i18n="hero.greeting">Hello, I'm</p>
+        <h1 class="hero__name" data-i18n="hero.name">—</h1>
+        <p class="hero__tagline" data-i18n="hero.tagline">—</p>
+        <div class="hero__scroll"><span></span></div>
+      </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about section" id="about">
+      <div class="container">
+        <h2 class="section__title" data-i18n="about.title">About Me</h2>
+        <div class="about__content" id="aboutContent"></div>
+      </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section class="projects section" id="projects">
+      <div class="container">
+        <h2 class="section__title" data-i18n="projects.title">Projects</h2>
+        <div class="projects__grid" id="projectsGrid"></div>
+      </div>
+    </section>
+
+    <!-- Photography Gallery Section -->
+    <section class="gallery-section section" id="gallery">
+      <div class="container">
+        <h2 class="section__title" data-i18n="gallery.title">Photography</h2>
+        <div class="gallery__grid" id="galleryGrid"></div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact section" id="contact">
+      <div class="container">
+        <h2 class="section__title" data-i18n="contact.title">Get in Touch</h2>
+        <div class="contact__inner" id="contactInner"></div>
+      </div>
+    </section>
+
+    <!-- Footer Widgets -->
+    <section class="footer-widgets" id="widgets">
+      <div class="container">
+        <div class="widgets__grid" id="widgetsGrid"></div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="container">
+        <p class="footer__text">&copy; <span id="footerYear"></span> <span data-i18n="hero.name">—</span> &mdash; <span data-i18n="footer.builtWith">Built with care</span></p>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Lightbox -->
+  <div class="lightbox" id="lightbox">
+    <div class="lightbox__content">
+      <button class="lightbox__close" id="lightboxClose">&times;</button>
+      <button class="lightbox__nav lightbox__nav--prev" id="lightboxPrev">&larr;</button>
+      <button class="lightbox__nav lightbox__nav--next" id="lightboxNext">&rarr;</button>
+      <img src="" alt="" id="lightboxImg">
+      <p class="lightbox__caption" id="lightboxCaption"></p>
+    </div>
+  </div>
+
+  <script src="/js/i18n.js"></script>
+  <script src="/js/main.js"></script>
+</body>
+</html>

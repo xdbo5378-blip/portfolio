@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Login — Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #f7f6f3;
+      color: #3d3a35;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+    }
+    .login-box {
+      background: #fff;
+      border: 1px solid #e2dfd9;
+      border-radius: 12px;
+      padding: 2.5rem 2rem;
+      width: 100%;
+      max-width: 380px;
+      text-align: center;
+      box-shadow: 0 2px 16px rgba(0,0,0,0.04);
+    }
+    .login-box h1 {
+      font-size: 1.3rem;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+      letter-spacing: -0.02em;
+    }
+    .login-box p {
+      font-size: 0.9rem;
+      color: #7a766e;
+      margin-bottom: 1.75rem;
+    }
+    .login-box label {
+      display: block;
+      text-align: left;
+      font-size: 0.85rem;
+      font-weight: 500;
+      margin-bottom: 0.35rem;
+      color: #3d3a35;
+    }
+    .login-box input {
+      width: 100%;
+      padding: 0.7rem 0.85rem;
+      border: 1px solid #e2dfd9;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      font-family: inherit;
+      color: #3d3a35;
+      background: #fafaf8;
+      outline: none;
+      transition: border-color 0.2s;
+      margin-bottom: 1rem;
+    }
+    .login-box input:focus { border-color: #8b9d83; }
+    .login-box button {
+      width: 100%;
+      padding: 0.7rem;
+      border: none;
+      border-radius: 8px;
+      background: #8b9d83;
+      color: #fff;
+      font-size: 0.95rem;
+      font-weight: 500;
+      font-family: inherit;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .login-box button:hover { background: #7a8d72; }
+    .login-box .error {
+      color: #c44;
+      font-size: 0.85rem;
+      margin-top: 0.75rem;
+      min-height: 1.2em;
+    }
+    .back-link {
+      display: block;
+      margin-top: 1.25rem;
+      font-size: 0.85rem;
+      color: #8b9d83;
+      text-decoration: none;
+    }
+    .back-link:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <div class="login-box">
+    <h1>Admin Panel</h1>
+    <p>Enter password to manage content</p>
+    <form id="loginForm">
+      <label for="password">Password</label>
+      <input type="password" id="password" placeholder="Enter password" required autofocus>
+      <button type="submit">Sign In</button>
+      <div class="error" id="error"></div>
+    </form>
+    <a href="/" class="back-link">&larr; Back to site</a>
+  </div>
+
+  <script>
+    // Redirect if already logged in
+    fetch('/api/auth-check').then(r => r.json()).then(d => {
+      if (d.authenticated) location.href = '/admin/panel.html';
+    });
+
+    document.getElementById('loginForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const password = document.getElementById('password').value;
+      const errorEl = document.getElementById('error');
+      errorEl.textContent = '';
+
+      try {
+        const res = await fetch('/api/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ password })
+        });
+        const data = await res.json();
+        if (res.ok && data.success) {
+          location.href = '/admin/panel.html';
+        } else {
+          errorEl.textContent = data.error || 'Login failed';
+        }
+      } catch (err) {
+        errorEl.textContent = 'Network error. Please try again.';
+      }
+    });
+  </script>
+</body>
+</html>
